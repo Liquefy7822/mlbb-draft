@@ -4,6 +4,8 @@ A drafting tool for Mobile Legends: Bang Bang. Add the enemy's picks, your team'
 
 **Live:** https://mlbb-draft-nu.vercel.app
 
+![A draft in progress: your team, the enemy team, bans and ranked pick suggestions with reasons](docs/screenshot.jpg)
+
 ## How picks are scored
 
 For every hero still available:
