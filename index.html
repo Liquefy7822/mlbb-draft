@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MLBB Draft Helper: picks, counters and synergies</title>
+<meta name="description" content="Mobile Legends: Bang Bang draft helper. Add your team and the enemy team and get pick suggestions based on counters, synergies and lanes.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8b34b'/%3E%3Cpath d='M9 22 16 8l7 14h-4l-3-6-3 6z' fill='%230b1020'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">▲</span><div><h1>MLBB Draft Helper</h1><p>Add both teams. Get picks that counter the enemy, fit your team and fill the missing lane.</p></div></div>
+  <div class="topbtns"><button id="share" class="ghost" type="button">Copy link</button><button id="reset" class="ghost" type="button">Reset draft</button></div>
+</header>
+
+<main>
+  <section class="board" aria-label="Draft board">
+    <div class="side ally" data-side="ally">
+      <h2>Your team <small id="allyLanes"></small></h2>
+      <ol class="slots" id="allySlots"></ol>
+    </div>
+    <div class="bans" data-side="ban">
+      <h2>Bans</h2>
+      <ol class="slots small" id="banSlots"></ol>
+    </div>
+    <div class="side enemy" data-side="enemy">
+      <h2>Enemy team</h2>
+      <ol class="slots" id="enemySlots"></ol>
+    </div>
+  </section>
+
+  <div class="adding" role="radiogroup" aria-label="Clicking a hero adds it to">
+    <span>Click a hero to add it to:</span>
+    <button type="button" role="radio" data-target="ally" class="on ally">Your team</button>
+    <button type="button" role="radio" data-target="enemy" class="enemy">Enemy team</button>
+    <button type="button" role="radio" data-target="ban" class="ban">Bans</button>
+  </div>
+
+  <section class="advice">
+    <div class="panel">
+      <div class="phead"><h2>Best picks for you</h2>
+        <label class="lanepick">Lane <select id="laneFilter"><option value="">Any open lane</option><option>Exp</option><option>Jungle</option><option>Mid</option><option>Gold</option><option>Roam</option><option value="*">Any lane</option></select></label>
+      </div>
+      <ol class="picks" id="picks"></ol>
+    </div>
+    <div class="panel">
+      <h2>Watch out</h2>
+      <ul class="warns" id="warns"></ul>
+      <h2 class="mt">Ban ideas</h2>
+      <p class="hint">Heroes that beat the most of your picks.</p>
+      <ol class="picks mini" id="banIdeas"></ol>
+    </div>
+  </section>
+
+  <section class="pool" aria-label="All heroes">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search heroes" aria-label="Search heroes" autocomplete="off">
+      <div class="chips" id="roleChips"></div>
+      <div class="chips" id="laneChips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<dialog id="info"><form method="dialog"><button class="x" aria-label="Close">×</button></form><div id="infoBody"></div></dialog>
+
+<footer>
+  <p>Counter and matchup data: <a href="https://mlbb.gg/counter" target="_blank" rel="noopener">MLBB.GG</a> (Moonton ranked statistics, all ranks, imported 18 Dec 2026). Duo synergy: <a href="https://mlbbmeta.com/synergy/" target="_blank" rel="noopener">MLBBMETA</a>. Hero portraits: <a href="https://mobile-legends.fandom.com/wiki/MLBB_Wiki" target="_blank" rel="noopener">MLBB Wiki</a>, © Moonton.</p>
+  <p>Numbers are win-rate changes in percentage points, not guarantees. Fan-made, not affiliated with Moonton. Made by <a href="https://emmanuel-yee.vercel.app" target="_blank" rel="noopener">Emmanuel Yee</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
